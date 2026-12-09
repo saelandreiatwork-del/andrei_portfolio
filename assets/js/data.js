@@ -470,7 +470,6 @@ window.PROJECTS = [
     "format": "Portrait & campaign photography · BGC",
     "desc": "Brand portraits and campaign images of PUMA's hosts, shot on location in BGC for e-commerce and social.",
     "cover": "media/img/ph-puma-1.webp",
-    "featured": 4,
     "sections": [
       {
         "label": "Portraits & campaign",
@@ -531,6 +530,7 @@ window.PROJECTS = [
     "format": "Product campaign photography",
     "desc": "A holiday campaign for Cosova mattresses: warm, lived-in scenes that sell comfort, not just a product.",
     "cover": "media/img/ph-cosova-1.webp",
+    "featured": 4,
     "sections": [
       {
         "label": "Campaign",
@@ -804,6 +804,7 @@ window.PROJECTS = [
     "desc": "Ongoing motion content for Momoyo: Christmas promo mechanics, an animated top-sales ranking, a Foodpanda collab, product reels and an iced coffee float film.",
     "cover": "media/video/mg-momoyo-christmas.jpg",
     "featured": 3,
+    "featuredPiece": "Calamansi Series",
     "sections": [
       {
         "label": "Promos & campaigns",

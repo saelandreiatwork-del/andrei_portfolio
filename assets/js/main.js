@@ -225,12 +225,16 @@
     const featured = PROJECTS.filter(p => p.featured).sort((a, b) => a.featured - b.featured).slice(0, TILE.length);
     const fg = $('#featured-grid');
     fg.innerHTML = featured.map((p, i) => {
-      const v = firstVideo(p), useVideo = v && p.cover === v.img;
-      return `<a class="tile ${TILE[i]}" href="${projectUrl(p.id)}" aria-label="${esc(p.title)} project">
+      // `featuredPiece` shows one named piece of the project on its tile
+      const piece = p.featuredPiece && itemsOf(p).find(it => it.title === p.featuredPiece);
+      const v = piece ? (piece.video ? piece : null) : firstVideo(p);
+      const cover = piece ? piece.img : p.cover, useVideo = v && cover === v.img;
+      const title = piece ? piece.title : p.title, kind = piece ? `${p.title} · ${p.kind}` : p.kind;
+      return `<a class="tile ${TILE[i]}" href="${projectUrl(p.id)}" aria-label="${esc(title)}, ${esc(p.title)} project">
         ${useVideo
-          ? `<video data-src="${esc(v.video)}" poster="${esc(p.cover)}" muted loop playsinline preload="none"></video>`
-          : `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">`}
-        <div class="tile-info"><div><h3>${esc(p.title)}</h3><p>${esc(p.kind)}</p></div><span class="tile-tag">${esc(catOf(p).short)}</span></div>
+          ? `<video data-src="${esc(v.video)}" poster="${esc(cover)}" muted loop playsinline preload="none"></video>`
+          : `<img src="${esc(cover)}" alt="${esc(title)}" loading="lazy">`}
+        <div class="tile-info"><div><h3>${esc(title)}</h3><p>${esc(kind)}</p></div><span class="tile-tag">${esc(catOf(p).short)}</span></div>
       </a>`;
     }).join('');
     const vidObs = new IntersectionObserver(entries => entries.forEach(e => {
