@@ -231,9 +231,9 @@
       const cover = piece ? piece.img : p.cover, useVideo = v && cover === v.img;
       const title = piece ? piece.title : p.title, kind = piece ? `${p.title} · ${p.kind}` : p.kind;
       return `<a class="tile ${TILE[i]}" href="${projectUrl(p.id)}" aria-label="${esc(title)}, ${esc(p.title)} project">
-        ${useVideo
+        <div class="tile-media"><img class="tile-bg" src="${esc(cover)}" alt="" aria-hidden="true" loading="lazy">${useVideo
           ? `<video data-src="${esc(v.video)}" poster="${esc(cover)}" muted loop playsinline preload="none"></video>`
-          : `<img src="${esc(cover)}" alt="${esc(title)}" loading="lazy">`}
+          : `<img src="${esc(cover)}" alt="${esc(title)}" loading="lazy">`}</div>
         <div class="tile-info"><div><h3>${esc(title)}</h3><p>${esc(kind)}</p></div><span class="tile-tag">${esc(catOf(p).short)}</span></div>
       </a>`;
     }).join('');

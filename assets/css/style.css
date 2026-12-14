@@ -171,7 +171,7 @@ kbd{font-family:var(--mono);font-size:11px;padding:2px 6px;border-radius:6px;bac
 .crop.br{bottom:16px;right:16px;border-bottom-width:2px;border-right-width:2px}
 .canvas-tag{position:absolute;left:28px;bottom:28px;z-index:2;display:grid;gap:2px;padding:10px 14px;border-radius:12px;background:rgba(24,26,20,.72);border:1px solid var(--line-2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;color:var(--muted)}
 .canvas-tag .mono{font-size:10px;letter-spacing:.16em;color:var(--text)}
-.canvas-meta{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:2;font-size:10px;letter-spacing:.14em;color:var(--dim);padding:4px 10px;border-radius:6px;background:rgba(24,26,20,.6);border:1px solid var(--line)}
+.canvas-meta{position:absolute;right:28px;bottom:28px;z-index:2;font-size:10px;letter-spacing:.14em;color:var(--muted);padding:6px 12px;border-radius:8px;background:rgba(24,26,20,.72);border:1px solid var(--line-2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 
 .props{margin:0;display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:var(--hi)}
 .props div{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:9px 12px;border-top:1px solid var(--line);font-size:13px}
@@ -232,14 +232,17 @@ kbd{font-family:var(--mono);font-size:11px;padding:2px 6px;border-radius:6px;bac
 /* ---------- featured ---------- */
 .bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:230px;gap:16px}
 .tile{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);cursor:pointer;isolation:isolate;color:var(--cream);box-shadow:var(--hi)}
-.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.tile:hover img,.tile:hover video{transform:scale(1.05)}
-.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(18,20,16,.92));z-index:1}
+.tile-media{position:absolute;inset:0 0 78px 0;overflow:hidden;background:var(--bg-3)}
+.tile-media img,.tile-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.2s var(--ease)}
+.tile-media .tile-bg{object-fit:cover;filter:blur(28px) saturate(1.1) brightness(.45);transform:scale(1.2)}
+.tile:hover .tile-media img:not(.tile-bg),.tile:hover .tile-media video{transform:scale(1.03)}
 .tile::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;border:1px solid rgba(183,194,122,0);transition:border-color .3s;pointer-events:none}
 .tile:hover::before{border-color:rgba(183,194,122,.45)}
-.tile-info{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.tile-info h3{margin:0;font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
-.tile-info p{margin:4px 0 0;font-size:13px;color:rgba(241,237,224,.8)}
+.tile-info{position:absolute;left:0;right:0;bottom:0;height:78px;padding:0 20px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border-top:1px solid var(--line)}
+.tile-info>div{min-width:0}
+.tile-info h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile-info h3{margin:0;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.tile-info p{margin:2px 0 0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile-tag{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:rgba(31,33,27,.7);color:var(--sage);border:1px solid rgba(183,194,122,.25);backdrop-filter:blur(8px)}
 .t-a{grid-column:span 7;grid-row:span 2}
 .t-b{grid-column:span 5;grid-row:span 2}
@@ -530,7 +533,8 @@ kbd{font-family:var(--mono);font-size:11px;padding:2px 6px;border-radius:6px;bac
   .studio-tab span,.studio-live .mono{display:none}
   .studio-body{grid-template-columns:1fr;height:auto}
   .canvas{height:380px}
-  .canvas-meta{display:none}
+  .canvas-meta{right:16px;bottom:16px}
+  .canvas-tag{max-width:58%}
   .canvas-tag{left:16px;bottom:16px}
   .crop{display:none}
   .inspector{border-left:0;border-top:1px solid var(--line)}
